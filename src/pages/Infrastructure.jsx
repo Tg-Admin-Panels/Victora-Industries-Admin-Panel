@@ -57,11 +57,11 @@ function SectionHeading() {
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
-    <form onSubmit={save} className="card p-5 sm:p-7">
+    <form onSubmit={save} className="card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-heading">Section Heading</h2>
-          <p className="text-sm text-slate-400">Text shown above the cards on the home page</p>
+          <h2 className="text-base font-bold text-heading">Section Heading</h2>
+          <p className="text-[13px] text-slate-400">Text shown above the cards on the home page</p>
         </div>
         <button type="submit" className="btn-navy w-full sm:w-auto" disabled={!dirty || saving}>
           {saving ? <Spinner className="h-4 w-4" /> : <Save className="h-4 w-4" />} Save Heading
@@ -80,7 +80,7 @@ function SectionHeading() {
           <Spinner className="h-6 w-6 text-brand" />
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
@@ -99,12 +99,12 @@ function SectionHeading() {
           </div>
 
           {/* preview */}
-          <div className="flex flex-col items-center justify-center rounded-2xl bg-slate-50 px-4 py-6 text-center sm:px-6 ring-1 ring-slate-100">
-            <span className="inline-flex items-center gap-3 text-sm font-bold uppercase text-brand">
-              <span className="h-[3px] w-8 rounded bg-brand" /> {form.label || '—'}
+          <div className="flex flex-col items-center justify-center rounded-xl bg-slate-50 px-4 py-5 text-center sm:px-6 ring-1 ring-slate-100">
+            <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase text-brand">
+              <span className="h-[3px] w-6 rounded bg-brand" /> {form.label || '—'}
             </span>
-            <p className="mt-2 break-words text-xl font-bold tracking-tight text-heading sm:text-2xl">{form.title || '—'}</p>
-            <p className="mt-2 max-w-md text-sm font-medium text-[#2b3550]">{form.subtitle}</p>
+            <p className="mt-1.5 break-words text-lg font-bold tracking-tight text-heading sm:text-xl">{form.title || '—'}</p>
+            <p className="mt-1.5 max-w-md text-[13px] font-medium text-[#2b3550]">{form.subtitle}</p>
           </div>
         </div>
       )}
@@ -117,18 +117,18 @@ function CardItem({ card, index, total, busy, onEdit, onDelete, onToggle, onMove
     <div className={`card group flex flex-col overflow-hidden transition ${card.isActive ? '' : 'opacity-70'}`}>
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <img src={cldImage(card.image, 700)} alt={card.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-        <span className="absolute left-3 top-3 flex h-7 min-w-7 items-center justify-center rounded-lg bg-white/95 px-2 text-xs font-bold text-heading shadow">
+        <span className="absolute left-2.5 top-2.5 flex h-6 min-w-6 items-center justify-center rounded-lg bg-white/95 px-2 text-xs font-bold text-heading shadow">
           {index + 1}
         </span>
-        <span className="absolute right-3 top-3">
+        <span className="absolute right-2.5 top-2.5">
           <StatusBadge active={card.isActive} />
         </span>
         <span className="absolute inset-x-0 bottom-0 h-[3px] bg-brand" />
       </div>
-      <div className="flex items-center gap-3 px-5 py-4">
-        <InfraIcon name={card.icon} className="h-9 w-9 shrink-0 text-brand" />
+      <div className="flex items-center gap-2.5 px-4 py-3">
+        <InfraIcon name={card.icon} className="h-7 w-7 shrink-0 text-brand" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-bold text-heading">{card.name}</p>
+          <p className="truncate text-sm font-bold text-heading">{card.name}</p>
           {card.link ? (
             <p className="flex min-w-0 items-center gap-1 text-xs text-slate-400">
               <ExternalLink className="h-3 w-3 shrink-0" /> <span className="truncate">{card.link}</span>
@@ -138,7 +138,7 @@ function CardItem({ card, index, total, busy, onEdit, onDelete, onToggle, onMove
           )}
         </div>
       </div>
-      <div className="mt-auto flex items-center justify-between border-t border-slate-100 px-3 py-2.5">
+      <div className="mt-auto flex items-center justify-between border-t border-slate-100 px-2.5 py-2">
         <div className="pl-2">
           <Toggle checked={card.isActive} onChange={() => onToggle(card)} disabled={busy} label="Show on website" />
         </div>
@@ -249,11 +249,11 @@ export default function Infrastructure() {
 
       <SectionHeading />
 
-      <div className="mb-4 mt-8 flex items-center justify-between sm:mt-9">
-        <h2 className="text-lg font-bold text-heading">
+      <div className="mb-3 mt-6 flex items-center justify-between sm:mt-7">
+        <h2 className="text-base font-bold text-heading">
           Cards {cards && <span className="font-medium text-slate-400">({cards.length})</span>}
         </h2>
-        <p className="hidden text-sm text-slate-400 sm:block">Use the arrows to change the order on the website</p>
+        <p className="hidden text-[13px] text-slate-400 sm:block">Use the arrows to change the order on the website</p>
       </div>
 
       {!cards ? (
@@ -261,18 +261,18 @@ export default function Infrastructure() {
           <Spinner className="h-8 w-8 text-brand" />
         </div>
       ) : cards.length === 0 ? (
-        <div className="card flex flex-col items-center px-6 py-16 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-            <Building2 className="h-8 w-8" />
+        <div className="card flex flex-col items-center px-6 py-12 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
+            <Building2 className="h-6 w-6" />
           </span>
-          <h3 className="mt-5 text-lg font-bold text-heading">No cards yet</h3>
-          <p className="mt-1.5 max-w-sm text-slate-500">Add Press Shop, Weld Shop, Tool Room and other facilities.</p>
-          <button className="btn-primary mt-6" onClick={openNew}>
+          <h3 className="mt-4 text-base font-bold text-heading">No cards yet</h3>
+          <p className="mt-1 max-w-sm text-sm text-slate-500">Add Press Shop, Weld Shop, Tool Room and other facilities.</p>
+          <button className="btn-primary mt-5" onClick={openNew}>
             <Plus className="h-4 w-4" /> Add First Card
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4">
           {cards.map((c, i) => (
             <CardItem
               key={c._id}

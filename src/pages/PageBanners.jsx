@@ -41,17 +41,17 @@ function BannerCard({ banner, onEdit, onDelete }) {
           <span className="flex h-full items-center justify-center text-xs text-white/50">Website default banner</span>
         )}
         <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/30 to-transparent" />
-        <span className="pointer-events-none absolute bottom-3 left-4 text-lg font-bold text-white drop-shadow">{banner.name}</span>
+        <span className="pointer-events-none absolute bottom-2.5 left-3.5 text-base font-bold text-white drop-shadow">{banner.name}</span>
         <span className="absolute inset-x-0 bottom-0 h-[3px] bg-brand" />
       </button>
 
-      <div className="flex flex-wrap items-center gap-2 px-5 pt-4">
+      <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
         <Tag custom={Boolean(banner.video)} icon={Video}>{banner.video ? 'Custom video' : 'Default video'}</Tag>
         <Tag custom={Boolean(banner.image)} icon={ImageIcon}>{banner.image ? 'Custom image' : 'Default image'}</Tag>
         {!banner.showVideo && <Tag custom icon={ImageIcon}>Image only</Tag>}
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-2 px-5 py-4">
+      <div className="mt-auto flex items-center justify-between gap-2 px-4 py-3">
         <p className="truncate text-xs text-slate-400">
           {banner.updatedAt ? `Updated ${timeAgo(banner.updatedAt)}` : `${banner.page}.html`}
         </p>
@@ -131,11 +131,11 @@ export default function PageBanners() {
         </div>
       ) : (
         [...new Set(banners.map((b) => b.group))].map((group, gi) => (
-          <section key={group} className={gi ? 'mt-8 sm:mt-10' : ''}>
-            <h2 className="mb-4 text-lg font-bold text-heading">
+          <section key={group} className={gi ? 'mt-6 sm:mt-8' : ''}>
+            <h2 className="mb-3 text-base font-bold text-heading">
               {group} <span className="font-medium text-slate-400">({banners.filter((b) => b.group === group).length})</span>
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
               {banners
                 .filter((b) => b.group === group)
                 .map((b) => (

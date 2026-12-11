@@ -16,7 +16,7 @@ function SlideCard({ slide, index, total, onEdit, onDelete, onToggle, onMove, bu
   return (
     <div className="card flex flex-col overflow-hidden md:flex-row">
       {/* video */}
-      <div className="relative aspect-video shrink-0 bg-navy md:aspect-auto md:w-[300px] lg:w-[340px]">
+      <div className="relative aspect-video shrink-0 bg-navy md:aspect-auto md:w-[240px] lg:w-[280px]">
         <video
           src={slide.video}
           poster={slide.poster ? cldImage(slide.poster, 700) : cldVideoThumb(slide.video, 700) || undefined}
@@ -28,33 +28,33 @@ function SlideCard({ slide, index, total, onEdit, onDelete, onToggle, onMove, bu
           onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
           onMouseLeave={(e) => e.currentTarget.pause()}
         />
-        <span className="absolute left-3 top-3 flex h-8 min-w-8 items-center justify-center rounded-lg bg-white/95 px-2 text-sm font-bold text-heading shadow">
+        <span className="absolute left-2.5 top-2.5 flex h-7 min-w-7 items-center justify-center rounded-lg bg-white/95 px-2 text-xs font-bold text-heading shadow">
           {index + 1}
         </span>
         {!slide.videoPublicId && (
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-[11px] font-medium text-white">
+          <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-[11px] font-medium text-white">
             <Link2 className="h-3 w-3" /> External URL
           </span>
         )}
       </div>
 
       {/* text */}
-      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <StatusBadge active={slide.isActive} />
           {slide.tag && (
-            <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               <span className="h-[2px] w-5 bg-brand" /> {slide.tag}
             </span>
           )}
         </div>
-        <h3 className="mt-3 break-words text-lg font-bold leading-snug text-heading sm:text-xl">
+        <h3 className="mt-2 break-words text-base font-bold leading-snug text-heading sm:text-lg">
           {slide.title} {slide.highlight && <span className="text-brand">{slide.highlight}</span>}
         </h3>
-        {slide.description && <p className="mt-2 line-clamp-2 text-[15px] text-slate-500">{slide.description}</p>}
+        {slide.description && <p className="mt-1.5 line-clamp-2 text-sm text-slate-500">{slide.description}</p>}
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 md:mt-5">
-          <label className="flex items-center gap-3 text-sm font-medium text-slate-600">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 md:mt-4">
+          <label className="flex items-center gap-2.5 text-[13px] font-medium text-slate-600">
             <Toggle checked={slide.isActive} onChange={() => onToggle(slide)} disabled={busy} label="Show on website" />
             Show on website
           </label>
@@ -179,18 +179,18 @@ export default function HeroSlider() {
           <Spinner className="h-8 w-8 text-brand" />
         </div>
       ) : slides.length === 0 ? (
-        <div className="card flex flex-col items-center px-6 py-16 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-            <Clapperboard className="h-8 w-8" />
+        <div className="card flex flex-col items-center px-6 py-12 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
+            <Clapperboard className="h-6 w-6" />
           </span>
-          <h3 className="mt-5 text-lg font-bold text-heading">No slides yet</h3>
-          <p className="mt-1.5 max-w-sm text-slate-500">Add a video with a title and description – it will appear in the home page hero.</p>
-          <button className="btn-primary mt-6" onClick={openNew}>
+          <h3 className="mt-4 text-base font-bold text-heading">No slides yet</h3>
+          <p className="mt-1 max-w-sm text-sm text-slate-500">Add a video with a title and description – it will appear in the home page hero.</p>
+          <button className="btn-primary mt-5" onClick={openNew}>
             <Plus className="h-4 w-4" /> Add First Slide
           </button>
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {slides.map((s, i) => (
             <SlideCard
               key={s._id}
